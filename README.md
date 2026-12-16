@@ -1,23 +1,16 @@
-# Deepfake Liveness Detector
+# Blink detection with MediaPipe
 
-A real-time computer vision application that detects facial liveness to prevent presentation attacks (like static images or pre-recorded deepfake videos). The program applies facial landmark detection to monitor eye blinks, verifying the presence of a live user.
+[The Python demo](deepfake_liveness_detector.py) tracks facial landmarks in a webcam feed and uses changes in the eye aspect ratio to count blinks. The video window shows the current status.
 
-## Features
-- **Real-Time Blink Detection:** Monitors Eye Aspect Ratio (EAR) using precise facial landmarks.
-- **Liveness Status UI:** Overlays live feedback directly onto the video feed (e.g., "Live (Blinks Detected)" vs "Spoof/Fake").
-- **Deepfake Mitigation:** Adds a simple but effective layer of security against static spoofing and primitive deepfakes.
+A blink alone cannot establish that a person is present. Recorded or generated faces can blink too. Treat the status as a demonstration of the heuristic and avoid using it for authentication.
 
-## Prerequisites
-Ensure you have Python 3.7+ installed. The project relies on the following libraries:
-- OpenCV (`cv2`) for video capture and image rendering.
-- MediaPipe (`mediapipe`) for high-fidelity facial landmark tracking (`refine_landmarks=True`).
-- NumPy (`numpy`) for mathematical operations.
+## Run locally
 
-## Installation
-
-1. Clone or download this repository.
-2. Install the required Python dependencies:
+Use Python 3.11 with a webcam and a desktop display. The script uses the legacy MediaPipe Solutions API.
 
 ```bash
-pip install opencv-python mediapipe numpy
+python -m pip install "mediapipe==0.10.21"
+python deepfake_liveness_detector.py
+```
 
+Allow camera access when prompted. Look toward the camera and blink, then press **Q** in the video window to quit.
